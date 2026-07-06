@@ -1,0 +1,35 @@
++------------+------+
+|message_from|lag_7 |
++------------+------+
+|155747      |121581|
+|155747      |32788 |
+|155747      |23058 |
+|155747      |98478 |
+|155058      |71652 |
+|155058      |37570 |
+|155058      |104733|
+|155058      |111506|
+|155058      |116979|
+|155058      |94655 |
++------------+------+
+
+
+import pyspark
+from pyspark.sql import SparkSession
+from pyspark.sql.window import Window 
+import pyspark.sql.functions as F
+
+
+spark = SparkSession.builder \
+                    .master("local") \
+                    .appName("Learning DataFrames") \
+                    .getOrCreate()
+df = spark.read.json("/user/master/data/events/date=2022-05-01")
+
+window = Window().partitionBy(['event.message_from']).orderBy(F.asc('event.message_id'))
+dfWithLag = df.withColumn('lag_7',F.lag('event.message_to', 7).over(window))
+
+dfWithLag.select('event.message_from', 'lag_7') \
+    .filter(dfWithLag.lag_7.isNotNull()) \
+    .orderBy(F.desc('event.message_from')) \
+    .show(10, False)

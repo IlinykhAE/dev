@@ -1,0 +1,29 @@
+MSYS_NO_PATHCONV=1 docker run \
+    -it \
+    --network=host \
+    -v "C:/Dev/sprint9/CA.pem:/data/CA.pem" \
+    edenhill/kcat:1.7.1 -b rc1a-7lnfra79v8i56242.mdb.yandexcloud.net:9091 \
+    -X security.protocol=SASL_SSL \
+    -X sasl.mechanisms=SCRAM-SHA-512 \
+    -X sasl.username=producer_consumer \
+    -X sasl.password="nbvf1998" \
+    -X ssl.ca.location=/data/CA.pem \
+    -L
+
+
+
+MSYS_NO_PATHCONV=1 docker run \
+    -it \
+    --name "kcat" \
+    --network=host \
+    --rm \
+    -v "C:/Dev/sprint9/CA.pem:/data/CA.pem" \
+    edenhill/kcat:1.7.1 -b rc1a-7lnfra79v8i56242.mdb.yandexcloud.net:9091 \
+    -X security.protocol=SASL_SSL \
+    -X sasl.mechanisms=SCRAM-SHA-512 \
+    -X sasl.username=producer_consumer \
+    -X sasl.password="nbvf1998" \
+    -X ssl.ca.location=/data/CA.pem \
+    -t order-service_orders \
+    -C \
+    -o beginning 

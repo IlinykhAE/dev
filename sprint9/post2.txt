@@ -1,0 +1,30 @@
+curl -X POST https://order-gen-service.sprint9.tgcloudenv.ru/register_kafka \
+-H 'Content-Type: application/json; charset=utf-8' \
+--data-binary @- << EOF
+{
+    "student": "eclipse337",
+    "kafka_connect":{
+        "host": "rc1a-7lnfra79v8i56242.mdb.yandexcloud.net",
+        "port": 9091,
+        "topic": "order-service_orders",
+        "producer_name": "producer_consumer",
+        "producer_password": "nbvf1998"
+    }
+}
+EOF 
+
+
+curl -X POST https://order-gen-service.sprint9.tgcloudenv.ru/test_kafka \
+-H 'Content-Type: application/json; charset=utf-8' \
+--data-binary @- << EOF
+{
+    "student": "eclipse337",
+    "kafka_connect":{
+        "host": "rc1a-7lnfra79v8i56242.mdb.yandexcloud.net",
+        "port": 9091,
+        "topic": "order-service_orders",
+        "producer_name": "producer_consumer",
+        "producer_password": "nbvf1998"
+    }
+}
+EOF 

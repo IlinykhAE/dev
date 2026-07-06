@@ -1,0 +1,48 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sample-deployment
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+      - name: sample-container
+        image: cr.yandex/crpe7gmtkh8el8rkf2ub/sample_service:latest
+
+
+
+
+        eclip@DESKTOP-7RQNJ29 MINGW64 /c/Dev/sprint9
+$ kubectl apply -f deployment.yaml
+deployment.apps/sample-deployment created
+
+eclip@DESKTOP-7RQNJ29 MINGW64 /c/Dev/sprint9
+$ kubectl get deployments
+NAME                READY   UP-TO-DATE   AVAILABLE   AGE
+sample-deployment   3/3     3            3           13s
+
+eclip@DESKTOP-7RQNJ29 MINGW64 /c/Dev/sprint9
+$ kubectl get pods -w
+NAME                                 READY   STATUS    RESTARTS   AGE
+sample-deployment-65f6b5b4bf-drf24   1/1     Running   0          24s
+sample-deployment-65f6b5b4bf-dwngn   1/1     Running   0          24s
+sample-deployment-65f6b5b4bf-tq92n   1/1     Running   0          24s
+
+
+eclip@DESKTOP-7RQNJ29 MINGW64 /c/Dev/sprint9
+$ kubectl exec sample-deployment-65f6b5b4bf-drf24 -- /src/scripts/dist/manifest_test
+OCI runtime exec failed: exec failed: unable to start container process: exec: "C:/Program Files/Git/src/scripts/dist/manifest_test": stat C:/P
+rogram Files/Git/src/scripts/dist/manifest_test: no such file or directory
+command terminated with exit code 127
+
+eclip@DESKTOP-7RQNJ29 MINGW64 /c/Dev/sprint9
+$ kubectl exec sample-deployment-65f6b5b4bf-drf24 -- //src/scripts/dist/manifest_test
+Your code: 1f2b4a15b237162c0fa954b3

@@ -1,0 +1,14 @@
++--------------------+------------+
+|               event|  event_type|
++--------------------+------------+
+|{null, null, 2022...|subscription|
+|{null, null, 2022...|subscription|
+|{null, null, 2022...|subscription|
+|{null, null, 2022...|subscription|
+|{null, null, 2022...|subscription|
+|{null, null, 2022...|subscription|
+|{null, null, 2022...|subscription|
+|{null, null, 2022...|subscription|
+|{null, null, 2022...|subscription|
+|{null, null, 2022...|subscription|
++--------------------+------------+

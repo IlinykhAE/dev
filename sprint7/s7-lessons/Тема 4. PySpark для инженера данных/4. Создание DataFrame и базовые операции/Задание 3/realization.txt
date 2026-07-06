@@ -1,0 +1,32 @@
++------------+
+|channel_type|
++------------+
+|     channel|
+|       river|
++------------+
+
+
+
+import pyspark
+from pyspark.sql import SparkSession
+
+spark = SparkSession.builder \
+                    .appName("task_2") \
+                    .getOrCreate()
+
+events = spark.read.load(
+    path="/user/master/data/snapshots/channels/actual/part-00000-beae86b3-af54-4415-8f29-31dd79cfe178-c000.snappy.parquet",
+    format='parquet')
+
+events.write.option("header", True) \
+        .partitionBy("channel_type") \
+        .mode('append') \
+        .save("/user/ilinykhae/analytics/test")
+
+saved_data = spark.read.load(path = "/user/ilinykhae/analytics/test",
+                                format='parquet')
+
+saved_data.select("channel_type") \
+        .orderBy("channel_type") \
+        .distinct() \
+        .show()

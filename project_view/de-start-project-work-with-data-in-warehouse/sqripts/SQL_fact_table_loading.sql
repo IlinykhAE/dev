@@ -1,0 +1,1 @@
+SELECT date as fact_date, EXTRACT(DAY FROM date) AS day_num, EXTRACT(MONTH FROM date) AS month_num, TO_CHAR(date, 'Month') AS month_name, EXTRACT(YEAR FROM date) AS year_num FROM GENERATE_SERIES( '2020-01-01'::DATE,  '2022-12-31'::DATE,  '1 day'::INTERVAL ) AS date

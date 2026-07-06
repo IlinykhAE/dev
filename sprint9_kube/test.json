@@ -1,0 +1,294 @@
+{
+  "topic": "stg-service-orders",
+  "partition": 0,
+  "offset": "2299",
+  "key": null,
+  "value": {
+    "object_id": 9579249,
+    "object_type": "order",
+    "payload": {
+      "id": 9579249,
+      "date": "2026-02-20 18:44:59",
+      "cost": 5530,
+      "payment": 5530,
+      "status": "CLOSED",
+      "restaurant": {
+        "id": "ef8c42c19b7518a9aebec106",
+        "name": "Вкус Индии"
+      },
+      "user": {
+        "id": "626a81ce9a8cd1920641e29c",
+        "name": "Вадим Ефстафьевич Зимин",
+        "login": "larionovgennadi"
+      },
+      "products": [
+        {
+          "id": "95f74625be0428e4b2380310",
+          "price": 790,
+          "quantity": 4,
+          "name": "Проун Пакора",
+          "category": "Закуски"
+        },
+        {
+          "id": "dadb4f10954de26867b687b0",
+          "price": 450,
+          "quantity": 1,
+          "name": "Машрум Маттар",
+          "category": "Основные блюда"
+        },
+        {
+          "id": "2160406ba7c026fd829ea738",
+          "price": 150,
+          "quantity": 7,
+          "name": "Чай Масала",
+          "category": "Чай"
+        },
+        {
+          "id": "22744fcdb947be9aa795e797",
+          "price": 290,
+          "quantity": 3,
+          "name": "Бомбей Тикки",
+          "category": "Закуски"
+        }
+      ]
+    }
+  },
+  "timestamp": "1772216834793",
+  "headers": {}
+}
+
+
+{
+  "object_id": 9579249,
+  "object_type": "order",
+  "payload": {
+    "hubs": {
+      "h_user": {
+        "h_user_pk": "5f4dcc3b5aa765d61d8327deb882cf99",
+        "user_id": "626a81ce9a8cd1920641e29c",
+        "load_src": "orders-system-kafka",
+        "load_dt": "2026-03-03T12:00:00.123456"
+      },
+      "h_restaurant": {
+        "h_restaurant_pk": "a1b2c3d4e5f6789012345678abcdef01",
+        "restaurant_id": "ef8c42c19b7518a9aebec106",
+        "load_src": "orders-system-kafka",
+        "load_dt": "2026-03-03T12:00:00.123456"
+      },
+      "h_product": [
+        {
+          "h_product_pk": "e3b0c44298fc1c149afbf4c8996fb924",
+          "product_id": "95f74625be0428e4b2380310",
+          "load_dt": "2026-03-03T12:00:00.123456",
+          "load_src": "orders-system-kafka"
+        },
+        {
+          "h_product_pk": "d41d8cd98f00b204e9800998ecf8427e",
+          "product_id": "dadb4f10954de26867b687b0",
+          "load_dt": "2026-03-03T12:00:00.123456",
+          "load_src": "orders-system-kafka"
+        },
+        {
+          "h_product_pk": "098f6bcd4621d373cade4e832627b4f6",
+          "product_id": "2160406ba7c026fd829ea738",
+          "load_dt": "2026-03-03T12:00:00.123456",
+          "load_src": "orders-system-kafka"
+        },
+        {
+          "h_product_pk": "202cb962ac59075b964b07152d234b70",
+          "product_id": "22744fcdb947be9aa795e797",
+          "load_dt": "2026-03-03T12:00:00.123456",
+          "load_src": "orders-system-kafka"
+        }
+      ],
+      "h_category": [
+        {
+          "h_category_pk": "4a7d1ed414474e4033ac29ccb8653d9b",
+          "category_name": "Закуски",
+          "load_dt": "2026-03-03T12:00:00.123456",
+          "load_src": "orders-system-kafka"
+        },
+        {
+          "h_category_pk": "b4b147bc522828731f1a016bfa72b073",
+          "category_name": "Основные блюда",
+          "load_dt": "2026-03-03T12:00:00.123456",
+          "load_src": "orders-system-kafka"
+        },
+        {
+          "h_category_pk": "6dcd4ce23d88e2ee9568ba546c007c63",
+          "category_name": "Чай",
+          "load_dt": "2026-03-03T12:00:00.123456",
+          "load_src": "orders-system-kafka"
+        }
+      ],
+      "h_order": {
+        "h_order_pk": "25f9e794323b453885f5181f1b624d0b",
+        "order_id": 9579249,
+        "order_dt": "2026-02-20 18:44:59",
+        "load_src": "orders-system-kafka",
+        "load_dt": "2026-03-03T12:00:00.123456"
+      }
+    },
+    "links": {
+      "l_order_product": [
+        {
+          "hk_order_product_pk": "abc123def456ghi789jkl012mno345pqr",
+          "h_order_pk": "25f9e794323b453885f5181f1b624d0b",
+          "h_product_pk": "e3b0c44298fc1c149afbf4c8996fb924",
+          "load_src": "orders-system-kafka",
+          "load_dt": "2026-03-03T12:00:00.123456"
+        },
+        {
+          "hk_order_product_pk": "stu456vwx789yz012abc345def678ghi9",
+          "h_order_pk": "25f9e794323b453885f5181f1b624d0b",
+          "h_product_pk": "d41d8cd98f00b204e9800998ecf8427e",
+          "load_src": "orders-system-kafka",
+          "load_dt": "2026-03-03T12:00:00.123456"
+        },
+        {
+          "hk_order_product_pk": "jkl012mno345pqr678stu901vwx234yz5",
+          "h_order_pk": "25f9e794323b453885f5181f1b624d0b",
+          "h_product_pk": "098f6bcd4621d373cade4e832627b4f6",
+          "load_src": "orders-system-kafka",
+          "load_dt": "2026-03-03T12:00:00.123456"
+        },
+        {
+          "hk_order_product_pk": "abc789def012ghi345jkl678mno901pq2",
+          "h_order_pk": "25f9e794323b453885f5181f1b624d0b",
+          "h_product_pk": "202cb962ac59075b964b07152d234b70",
+          "load_src": "orders-system-kafka",
+          "load_dt": "2026-03-03T12:00:00.123456"
+        }
+      ],
+      "l_product_category": [
+        {
+          "hk_product_category_pk": "rst456uvw789xyz012abc345def678ghi9",
+          "h_product_pk": "e3b0c44298fc1c149afbf4c8996fb924",
+          "h_category_pk": "4a7d1ed414474e4033ac29ccb8653d9b",
+          "load_src": "orders-system-kafka",
+          "load_dt": "2026-03-03T12:00:00.123456"
+        },
+        {
+          "hk_product_category_pk": "jkl012mno345pqr678stu901vwx234yz5",
+          "h_product_pk": "d41d8cd98f00b204e9800998ecf8427e",
+          "h_category_pk": "b4b147bc522828731f1a016bfa72b073",
+          "load_src": "orders-system-kafka",
+          "load_dt": "2026-03-03T12:00:00.123456"
+        },
+        {
+          "hk_product_category_pk": "def789ghi012jkl345mno678pqr901stu2",
+          "h_product_pk": "098f6bcd4621d373cade4e832627b4f6",
+          "h_category_pk": "6dcd4ce23d88e2ee9568ba546c007c63",
+          "load_src": "orders-system-kafka",
+          "load_dt": "2026-03-03T12:00:00.123456"
+        },
+        {
+          "hk_product_category_pk": "vwx234yz567abc890def123ghi456jkl7",
+          "h_product_pk": "202cb962ac59075b964b07152d234b70",
+          "h_category_pk": "4a7d1ed414474e4033ac29ccb8653d9b",
+          "load_src": "orders-system-kafka",
+          "load_dt": "2026-03-03T12:00:00.123456"
+        }
+      ],
+      "l_order_user": {
+        "hk_order_user_pk": "56789abcde0123456789abcdef012345",
+        "h_order_pk": "25f9e794323b453885f5181f1b624d0b",
+        "h_user_pk": "5f4dcc3b5aa765d61d8327deb882cf99",
+        "load_src": "orders-system-kafka",
+        "load_dt": "2026-03-03T12:00:00.123456"
+      },
+      "l_product_restaurant": [
+        {
+          "hk_product_restaurant_pk": "mno345pqr678stu901vwx234yz567abc8",
+          "h_product_pk": "e3b0c44298fc1c149afbf4c8996fb924",
+          "h_restaurant_pk": "a1b2c3d4e5f6789012345678abcdef01",
+          "load_src": "orders-system-kafka",
+          "load_dt": "2026-03-03T12:00:00.123456"
+        },
+        {
+          "hk_product_restaurant_pk": "def012ghi345jkl678mno901pqr234stu5",
+          "h_product_pk": "d41d8cd98f00b204e9800998ecf8427e",
+          "h_restaurant_pk": "a1b2c3d4e5f6789012345678abcdef01",
+          "load_src": "orders-system-kafka",
+          "load_dt": "2026-03-03T12:00:00.123456"
+        },
+        {
+          "hk_product_restaurant_pk": "vwx789yz012abc345def678ghi901jkl2",
+          "h_product_pk": "098f6bcd4621d373cade4e832627b4f6",
+          "h_restaurant_pk": "a1b2c3d4e5f6789012345678abcdef01",
+          "load_src": "orders-system-kafka",
+          "load_dt": "2026-03-03T12:00:00.123456"
+        },
+        {
+          "hk_product_restaurant_pk": "mno567pqr890stu123vwx456yz789abc0",
+          "h_product_pk": "202cb962ac59075b964b07152d234b70",
+          "h_restaurant_pk": "a1b2c3d4e5f6789012345678abcdef01",
+          "load_src": "orders-system-kafka",
+          "load_dt": "2026-03-03T12:00:00.123456"
+        }
+      ]
+    },
+    "satellites": {
+      "s_user_names": {
+        "h_user_pk": "5f4dcc3b5aa765d61d8327deb882cf99",
+        "username": "Вадим Ефстафьевич Зимин",
+        "userlogin": "larionovgennadi",
+        "load_src": "orders-system-kafka",
+        "load_dt": "2026-03-03T12:00:00.123456",
+        "hk_user_names_hashdiff": "0987654321abcdef0987654321abcdef"
+      },
+      "s_restaurant_names": {
+        "h_restaurant_pk": "a1b2c3d4e5f6789012345678abcdef01",
+        "name": "Вкус Индии",
+        "load_src": "orders-system-kafka",
+        "load_dt": "2026-03-03T12:00:00.123456",
+        "hk_restaurant_names_hashdiff": "fedcba9876543210fedcba9876543210"
+      },
+      "s_product_names": [
+        {
+          "h_product_pk": "e3b0c44298fc1c149afbf4c8996fb924",
+          "name": "Проун Пакора",
+          "load_dt": "2026-03-03T12:00:00.123456",
+          "load_src": "orders-system-kafka",
+          "hk_product_names_hashdiff": "11111111111111111111111111111111"
+        },
+        {
+          "h_product_pk": "d41d8cd98f00b204e9800998ecf8427e",
+          "name": "Машрум Маттар",
+          "load_dt": "2026-03-03T12:00:00.123456",
+          "load_src": "orders-system-kafka",
+          "hk_product_names_hashdiff": "22222222222222222222222222222222"
+        },
+        {
+          "h_product_pk": "098f6bcd4621d373cade4e832627b4f6",
+          "name": "Чай Масала",
+          "load_dt": "2026-03-03T12:00:00.123456",
+          "load_src": "orders-system-kafka",
+          "hk_product_names_hashdiff": "33333333333333333333333333333333"
+        },
+        {
+          "h_product_pk": "202cb962ac59075b964b07152d234b70",
+          "name": "Бомбей Тикки",
+          "load_dt": "2026-03-03T12:00:00.123456",
+          "load_src": "orders-system-kafka",
+          "hk_product_names_hashdiff": "44444444444444444444444444444444"
+        }
+      ],
+      "s_order_cost": {
+        "h_order_pk": "25f9e794323b453885f5181f1b624d0b",
+        "cost": 5530,
+        "payment": 5530,
+        "load_dt": "2026-03-03T12:00:00.123456",
+        "load_src": "orders-system-kafka",
+        "hk_order_cost_hashdiff": "55555555555555555555555555555555"
+      },
+      "s_order_status": {
+        "h_order_pk": "25f9e794323b453885f5181f1b624d0b",
+        "status": "CLOSED",
+        "load_dt": "2026-03-03T12:00:00.123456",
+        "load_src": "orders-system-kafka",
+        "hk_order_status_hashdiff": "66666666666666666666666666666666"
+      }
+    }
+  }
+}

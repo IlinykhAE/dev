@@ -1,0 +1,1 @@
+vertica_user = 'vt251121cf119f'

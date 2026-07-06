@@ -1,0 +1,13 @@
+export KUBECONFIG=/c/Dev/sprint9_kube/sprint-9-sample-service/kubeconfig
+
+
+
+docker build . -t cr.yandex/crpgqmpq566tkgh4e0h8/dds_service:v2026-03-03-r1
+
+
+
+docker push cr.yandex/crpgqmpq566tkgh4e0h8/dds_service:v2026-03-03-r1
+
+
+
+helm upgrade --install --atomic dds-service app -n st-k8s260215000b4b

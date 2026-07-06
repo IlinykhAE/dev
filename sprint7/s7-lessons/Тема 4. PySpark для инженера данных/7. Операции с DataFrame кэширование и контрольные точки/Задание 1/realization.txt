@@ -1,0 +1,18 @@
+Сохраните сюда результат вывода:
+== Physical Plan ==
+InMemoryTableScan [title#185]
+   +- InMemoryRelation [title#185], StorageLevel(disk, memory, deserialized, 1 replicas)
+         +- *(6) HashAggregate(keys=[title#185], functions=[])
+            +- Exchange hashpartitioning(title#185, 200), ENSURE_REQUIREMENTS, [plan_id=1230]
+               +- *(5) HashAggregate(keys=[title#185], functions=[])
+                  +- *(5) Project [title#185]
+                     +- *(5) SortMergeJoin [book_id#187L], [book_id#191L], LeftAnti
+                        :- *(2) Sort [book_id#187L ASC NULLS FIRST], false, 0
+                        :  +- Exchange hashpartitioning(book_id#187L, 200), ENSURE_REQUIREMENTS, [plan_id=1215]
+                        :     +- *(1) Project [title#185, book_id#187L]
+                        :        +- *(1) Scan ExistingRDD[title#185,author#186,book_id#187L]
+                        +- *(4) Sort [book_id#191L ASC NULLS FIRST], false, 0
+                           +- Exchange hashpartitioning(book_id#191L, 200), ENSURE_REQUIREMENTS, [plan_id=1221]
+                              +- *(3) Project [book_id#191L]
+                                 +- *(3) Filter isnotnull(book_id#191L)
+                                    +- *(3) Scan ExistingRDD[book_id#191L,Library_id#192]
